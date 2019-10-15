@@ -5,13 +5,13 @@
   "author": "Material-UI Team",
   "license": "MIT",
   "scripts": {
-    "build": "rimraf .next && cross-env NODE_ENV=production next build",
-    "build-sw": "node ./scripts/buildServiceWorker.js",
-    "dev": "rimraf ./node_modules/.cache/babel-loader && cross-env NODE_ENV=development node src/server.js",
+    "build": "node init && rimraf .next && cross-env NODE_ENV=production next build",
+    "build-sw": "node init && node ./scripts/buildServiceWorker.js",
+    "dev": "node init && rimraf ./node_modules/.cache/babel-loader && cross-env NODE_ENV=development node src/server.js",
     "deploy": "git push material-ui-docs master:latest",
     "export": "rimraf docs/export && next export --threads=3 --concurrency=5 -o export && yarn build-sw && cpy cdn/. export",
     "icons": "rimraf static/icons/* && node ./scripts/buildIcons.js",
-    "start": "next start",
+    "start": "node init && next start",
     "typescript": "tslint -p tsconfig.json \"src/pages/**/*.{ts,tsx}\"",
     "typescript:transpile": "node scripts/formattedTSDemos",
     "typescript:transpile:dev": "node scripts/formattedTSDemos --watch"
